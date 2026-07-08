@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding Dashboard - ERP HRIS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo">ERP</div>
+        <div>
+            <span>HRIS</span>
+            <small>Onboarding Module</small>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Lifecycle</div>
+        <a href="index.html" class="active"><span class="icon">📊</span><span>Dashboard</span></a>
+
+        <div class="nav-label">Stage 1</div>
+        <a href="recruitment/recruitment_list.html"><span class="icon">🎯</span><span>Recruitment</span><span class="badge">8</span></a>
+
+        <div class="nav-label">Stage 2</div>
+        <a href="offer_letter/offer_letter_list.html"><span class="icon">📄</span><span>Offer Letter</span><span class="badge">3</span></a>
+
+        <div class="nav-label">Stage 3</div>
+        <a href="joining/joining_list.html"><span class="icon">🚪</span><span>Joining</span><span class="badge">2</span></a>
+
+        <div class="nav-label">Stage 4</div>
+        <a href="employee_master/employee_master_list.html"><span class="icon">👤</span><span>Employee Master</span></a>
+
+        <div class="nav-label">Stage 5</div>
+        <a href="probation/probation_list.html"><span class="icon">📝</span><span>Probation Appraisal</span><span class="badge">12</span></a>
+        <a href="probation/probation_approve.html"><span class="icon">✅</span><span>Pending Approval</span><span class="badge">5</span></a>
+
+        <div class="nav-label">Stage 6</div>
+        <a href="confirmation/confirmation_list.html"><span class="icon">🎉</span><span>Confirmation</span></a>
+        <a href="confirmation/confirmation_generate.html"><span class="icon">📄</span><span>Generate Letter</span></a>
+
+        <div class="nav-label">Templates</div>
+        <a href="templates/template_list.html"><span class="icon">📋</span><span>Letter Templates</span></a>
+
+        <div class="nav-label">Reports</div>
+        <a href="reports/probation_summary.html"><span class="icon">📈</span><span>Reports</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="#"><span class="icon">⚙️</span><span>Settings</span></a>
+        <a href="#"><span class="icon">🚪</span><span>Logout</span></a>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+        <div class="page-title-area">
+            <h1>Onboarding Dashboard</h1>
+            <div class="breadcrumb"><a href="#">Home</a> / Onboarding / Dashboard</div>
+        </div>
+        <div class="header-right">
+            <div class="dropdown">
+                <button class="notification-btn">
+                    🔔
+                    <span class="dot"></span>
+                </button>
+                <div class="dropdown-menu" id="notificationDropdown">
+                    <div class="dropdown-header">Notifications</div>
+                    <div class="dropdown-item">
+                        <div><strong>Reminder:</strong> John Doe's probation ends in 7 days</div>
+                    </div>
+                    <div class="dropdown-item">
+                        <div><strong>Approval Needed:</strong> Jane Smith appraisal pending</div>
+                    </div>
+                    <div class="dropdown-item">
+                        <div><strong>Complete:</strong> Mike Johnson confirmed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">HR</div>
+                <div>
+                    <div class="user-name">Admin User</div>
+                    <div class="user-role">HR Manager</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <!-- EMPLOYEE LIFECYCLE FLOW -->
+        <div class="card mb-24">
+            <div class="card-header">
+                <h2>🔄 Employee Lifecycle Flow</h2>
+                <span style="font-size:12px;color:var(--gray-500)">End-to-end from Recruitment to Confirmation</span>
+            </div>
+            <div class="card-body" style="padding:16px 24px">
+                <div style="display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0;justify-content:space-between">
+                    <a href="recruitment/recruitment_list.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;padding:8px 12px;border-radius:8px;transition:var(--transition);min-width:80px" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='transparent'">
+                        <div style="width:40px;height:40px;border-radius:50%;background:#e8f0fe;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--primary)">🎯</div>
+                        <span style="font-size:11px;font-weight:500;color:var(--gray-700);text-align:center">Recruitment</span>
+                    </a>
+                    <div style="width:24px;height:2px;background:var(--gray-300);flex-shrink:0"></div>
+                    <a href="offer_letter/offer_letter_list.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;padding:8px 12px;border-radius:8px;transition:var(--transition);min-width:80px" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='transparent'">
+                        <div style="width:40px;height:40px;border-radius:50%;background:#fef7e0;display:flex;align-items:center;justify-content:center;font-size:18px;color:#e37400">📄</div>
+                        <span style="font-size:11px;font-weight:500;color:var(--gray-700);text-align:center">Offer Letter</span>
+                    </a>
+                    <div style="width:24px;height:2px;background:var(--gray-300);flex-shrink:0"></div>
+                    <a href="joining/joining_list.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;padding:8px 12px;border-radius:8px;transition:var(--transition);min-width:80px" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='transparent'">
+                        <div style="width:40px;height:40px;border-radius:50%;background:#e6f4ea;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--success)">🚪</div>
+                        <span style="font-size:11px;font-weight:500;color:var(--gray-700);text-align:center">Joining</span>
+                    </a>
+                    <div style="width:24px;height:2px;background:var(--gray-300);flex-shrink:0"></div>
+                    <a href="employee_master/employee_master_list.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;padding:8px 12px;border-radius:8px;transition:var(--transition);min-width:80px" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='transparent'">
+                        <div style="width:40px;height:40px;border-radius:50%;background:#f3e8fd;display:flex;align-items:center;justify-content:center;font-size:18px;color:#7c3aed">👤</div>
+                        <span style="font-size:11px;font-weight:500;color:var(--gray-700);text-align:center">Employee Master</span>
+                    </a>
+                    <div style="width:24px;height:2px;background:var(--gray-300);flex-shrink:0"></div>
+                    <a href="probation/probation_list.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;padding:8px 12px;border-radius:8px;transition:var(--transition);min-width:80px" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='transparent'">
+                        <div style="width:40px;height:40px;border-radius:50%;background:#fce8e6;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--danger)">📝</div>
+                        <span style="font-size:11px;font-weight:500;color:var(--gray-700);text-align:center">Probation</span>
+                    </a>
+                    <div style="width:24px;height:2px;background:var(--gray-300);flex-shrink:0"></div>
+                    <a href="confirmation/confirmation_list.html" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;padding:8px 12px;border-radius:8px;transition:var(--transition);min-width:80px" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='transparent'">
+                        <div style="width:40px;height:40px;border-radius:50%;background:#e6f4ea;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--success)">🎉</div>
+                        <span style="font-size:11px;font-weight:500;color:var(--gray-700);text-align:center">Confirmation</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">📝</div>
+                <div class="stat-info">
+                    <h3>18</h3>
+                    <p>Pending Appraisal</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-info">
+                    <h3>42</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon yellow">⏳</div>
+                <div class="stat-info">
+                    <h3>7</h3>
+                    <p>Due This Month</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">🎉</div>
+                <div class="stat-info">
+                    <h3>5</h3>
+                    <p>Pending Confirmation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD GRID -->
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;">
+
+            <!-- PENDING APPRAISALS TABLE -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Pending Appraisals</h2>
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="Search employee...">
+                        </div>
+                        <select class="form-control">
+                            <option value="">All Departments</option>
+                            <option>Engineering</option>
+                            <option>Marketing</option>
+                            <option>Finance</option>
+                            <option>HR</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body" style="padding:0">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Joining</th>
+                                    <th>Probation End</th>
+                                    <th>Days Left</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="status-dot"></span> John Doe</td>
+                                    <td>Engineering</td>
+                                    <td>Jan 15, 2026</td>
+                                    <td>Jul 15, 2026</td>
+                                    <td class="days-remaining">8</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td><a href="probation/probation_form.html" class="btn btn-sm btn-primary">Review</a></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="status-dot"></span> Jane Smith</td>
+                                    <td>Marketing</td>
+                                    <td>Feb 01, 2026</td>
+                                    <td>Aug 01, 2026</td>
+                                    <td class="days-remaining">25</td>
+                                    <td><span class="badge badge-in-progress">In Progress</span></td>
+                                    <td><a href="probation/probation_form.html" class="btn btn-sm btn-primary">Continue</a></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="status-dot"></span> Mike Johnson</td>
+                                    <td>Finance</td>
+                                    <td>Mar 10, 2026</td>
+                                    <td>Sep 10, 2026</td>
+                                    <td class="days-remaining">65</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td><a href="probation/probation_form.html" class="btn btn-sm btn-primary">Review</a></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="status-dot"></span> Sarah Wilson</td>
+                                    <td>Engineering</td>
+                                    <td>Apr 05, 2026</td>
+                                    <td>Oct 05, 2026</td>
+                                    <td class="days-remaining">90</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td><a href="probation/probation_form.html" class="btn btn-sm btn-primary">Review</a></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="status-dot"></span> Robert Brown</td>
+                                    <td>HR</td>
+                                    <td>Dec 20, 2025</td>
+                                    <td>Jun 20, 2026</td>
+                                    <td class="days-remaining">-17</td>
+                                    <td><span class="badge badge-completed">Overdue</span></td>
+                                    <td><a href="probation/probation_form.html" class="btn btn-sm btn-danger">Urgent</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR CARDS -->
+            <div>
+
+                <!-- UPCOMING CONFIRMATIONS -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Upcoming Confirmations</h2>
+                    </div>
+                    <div class="card-body">
+                        <div style="display:flex;flex-direction:column;gap:12px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--gray-100)">
+                                <div>
+                                    <div style="font-weight:500">John Doe</div>
+                                    <div style="font-size:12px;color:var(--gray-500)">Engineering</div>
+                                </div>
+                                <span class="badge badge-extend">8 days</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--gray-100)">
+                                <div>
+                                    <div style="font-weight:500">Jane Smith</div>
+                                    <div style="font-size:12px;color:var(--gray-500)">Marketing</div>
+                                </div>
+                                <span class="badge badge-in-progress">25 days</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--gray-100)">
+                                <div>
+                                    <div style="font-weight:500">Alice Green</div>
+                                    <div style="font-size:12px;color:var(--gray-500)">Finance</div>
+                                </div>
+                                <span class="badge badge-completed">Today</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <div>
+                                    <div style="font-weight:500">Tom Hardy</div>
+                                    <div style="font-size:12px;color:var(--gray-500)">Design</div>
+                                </div>
+                                <span class="badge badge-pending">45 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="padding:12px 24px;border-top:1px solid var(--gray-200);text-align:center">
+                        <a href="confirmation/confirmation_list.html" style="color:var(--primary);text-decoration:none;font-size:13px">View All →</a>
+                    </div>
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="tl-time">Today, 10:30 AM</div>
+                                <div class="tl-title">Jane Smith - Completed</div>
+                                <div class="tl-desc">Appraisal completed by Supervisor</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="tl-time">Yesterday, 4:15 PM</div>
+                                <div class="tl-title">John Doe - Extended</div>
+                                <div class="tl-desc">Probation extended by 3 months</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="tl-time">Jul 05, 2026</div>
+                                <div class="tl-title">Mike Johnson - Confirmed</div>
+                                <div class="tl-desc">Confirmation letter generated</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="tl-time">Jul 03, 2026</div>
+                                <div class="tl-title">Sarah Wilson - Submitted</div>
+                                <div class="tl-desc">Appraisal submitted for approval</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- REMINDER SCHEDULE -->
+        <div class="card mt-24">
+            <div class="card-header">
+                <h2>Automatic Reminder Schedule</h2>
+                <span class="badge badge-completed">Active</span>
+            </div>
+            <div class="card-body">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px">
+                    <div style="text-align:center;padding:16px;background:#fef7e0;border-radius:8px">
+                        <div style="font-size:24px;font-weight:700;color:#e37400">90</div>
+                        <div style="font-size:12px;color:var(--gray-600)">Days Before</div>
+                        <div style="font-size:11px;color:#e37400;font-weight:500">Email</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:#fef7e0;border-radius:8px">
+                        <div style="font-size:24px;font-weight:700;color:#e37400">60</div>
+                        <div style="font-size:12px;color:var(--gray-600)">Days Before</div>
+                        <div style="font-size:11px;color:#e37400;font-weight:500">Email</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:#fef7e0;border-radius:8px">
+                        <div style="font-size:24px;font-weight:700;color:#e37400">30</div>
+                        <div style="font-size:12px;color:var(--gray-600)">Days Before</div>
+                        <div style="font-size:11px;color:#e37400;font-weight:500">Email + Dashboard</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:#fce8e6;border-radius:8px">
+                        <div style="font-size:24px;font-weight:700;color:var(--danger)">15</div>
+                        <div style="font-size:12px;color:var(--gray-600)">Days Before</div>
+                        <div style="font-size:11px;color:var(--danger);font-weight:500">Email + Dashboard</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:#fce8e6;border-radius:8px">
+                        <div style="font-size:24px;font-weight:700;color:var(--danger)">7</div>
+                        <div style="font-size:12px;color:var(--gray-600)">Days Before</div>
+                        <div style="font-size:11px;color:var(--danger);font-weight:500">Email + Dashboard</div>
+                    </div>
+                    <div style="text-align:center;padding:16px;background:#fce8e6;border-radius:8px">
+                        <div style="font-size:24px;font-weight:700;color:var(--danger)">1</div>
+                        <div style="font-size:12px;color:var(--gray-600)">Day Before</div>
+                        <div style="font-size:11px;color:var(--danger);font-weight:500">Email + Dashboard + WhatsApp</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

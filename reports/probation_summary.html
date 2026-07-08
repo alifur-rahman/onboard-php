@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probation Summary Report - ERP HRIS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo">ERP</div>
+        <div><span>HRIS</span><small>Onboarding Module</small></div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Lifecycle</div>
+        <a href="../index.html"><span class="icon">📊</span><span>Dashboard</span></a>
+        <div class="nav-label">Stage 1</div>
+        <a href="../recruitment/recruitment_list.html"><span class="icon">🎯</span><span>Recruitment</span><span class="badge">8</span></a>
+        <div class="nav-label">Stage 2</div>
+        <a href="../offer_letter/offer_letter_list.html"><span class="icon">📄</span><span>Offer Letter</span><span class="badge">3</span></a>
+        <div class="nav-label">Stage 3</div>
+        <a href="../joining/joining_list.html"><span class="icon">🚪</span><span>Joining</span><span class="badge">2</span></a>
+        <div class="nav-label">Stage 4</div>
+        <a href="../employee_master/employee_master_list.html"><span class="icon">👤</span><span>Employee Master</span></a>
+        <div class="nav-label">Stage 5</div>
+        <a href="../probation/probation_list.html"><span class="icon">📝</span><span>Probation Appraisal</span><span class="badge">12</span></a>
+        <a href="../probation/probation_approve.html"><span class="icon">✅</span><span>Pending Approval</span><span class="badge">5</span></a>
+        <div class="nav-label">Stage 6</div>
+        <a href="../confirmation/confirmation_list.html"><span class="icon">🎉</span><span>Confirmation</span></a>
+        <a href="../confirmation/confirmation_generate.html"><span class="icon">📄</span><span>Generate Letter</span></a>
+        <div class="nav-label">Templates</div>
+        <a href="../templates/template_list.html"><span class="icon">📋</span><span>Letter Templates</span></a>
+        <div class="nav-label">Reports</div>
+        <a href="probation_summary.html" class="active"><span class="icon">📈</span><span>Probation Summary</span></a>
+        <a href="confirmation_summary.html"><span class="icon">📊</span><span>Confirmation Summary</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="#"><span class="icon">⚙️</span><span>Settings</span></a>
+        <a href="#"><span class="icon">🚪</span><span>Logout</span></a>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="top-header">
+        <div class="page-title-area">
+            <h1>Probation Summary Report</h1>
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Reports / Probation Summary</div>
+        </div>
+        <div class="header-right">
+            <div class="btn-group no-print">
+                <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
+                <button class="btn btn-outline btn-sm" onclick="alert('Exporting to Excel...')">📊 Export</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon blue">📝</div><div class="stat-info"><h3>18</h3><p>Total</p></div></div>
+            <div class="stat-card"><div class="stat-icon green">✅</div><div class="stat-info"><h3>42</h3><p>Completed</p></div></div>
+            <div class="stat-card"><div class="stat-icon yellow">⏳</div><div class="stat-info"><h3>12</h3><p>Pending</p></div></div>
+            <div class="stat-card"><div class="stat-icon red">✕</div><div class="stat-info"><h3>2</h3><p>Terminated</p></div></div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Department-wise Summary</h2>
+                <select class="form-control" style="width:auto">
+                    <option>This Month</option>
+                    <option>Last Month</option>
+                    <option>Last Quarter</option>
+                    <option>This Year</option>
+                </select>
+            </div>
+            <div class="card-body" style="padding:0">
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Department</th><th>Total</th><th>Completed</th><th>Pending</th><th>Avg Score</th><th>Confirmed</th><th>Extended</th><th>Terminated</th></tr></thead>
+                        <tbody>
+                            <tr><td>Engineering</td><td>5</td><td>3</td><td>2</td><td>3.8</td><td>2</td><td>1</td><td>0</td></tr>
+                            <tr><td>Marketing</td><td>4</td><td>2</td><td>2</td><td>3.5</td><td>1</td><td>1</td><td>0</td></tr>
+                            <tr><td>Finance</td><td>4</td><td>3</td><td>1</td><td>4.1</td><td>3</td><td>0</td><td>0</td></tr>
+                            <tr><td>HR</td><td>3</td><td>2</td><td>1</td><td>3.2</td><td>1</td><td>0</td><td>1</td></tr>
+                            <tr><td>Design</td><td>2</td><td>1</td><td>1</td><td>3.8</td><td>1</td><td>0</td><td>0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h2>Top Performers</h2></div>
+            <div class="card-body" style="padding:0">
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Rank</th><th>Employee</th><th>Department</th><th>Score</th><th>Recommendation</th></tr></thead>
+                        <tbody>
+                            <tr><td>🥇</td><td>Sarah Wilson</td><td>Engineering</td><td><strong style="color:var(--success)">4.5</strong></td><td><span class="badge badge-confirm">Confirm</span></td></tr>
+                            <tr><td>🥈</td><td>Mike Johnson</td><td>Finance</td><td><strong style="color:var(--success)">4.2</strong></td><td><span class="badge badge-confirm">Confirm</span></td></tr>
+                            <tr><td>🥉</td><td>Alice Green</td><td>Finance</td><td><strong style="color:var(--success)">4.0</strong></td><td><span class="badge badge-confirm">Confirm</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

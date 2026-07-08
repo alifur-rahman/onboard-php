@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Approvals - ERP HRIS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo">ERP</div>
+        <div>
+            <span>HRIS</span>
+            <small>Onboarding Module</small>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Lifecycle</div>
+        <a href="../index.html"><span class="icon">📊</span><span>Dashboard</span></a>
+        <div class="nav-label">Stage 1</div>
+        <a href="../recruitment/recruitment_list.html"><span class="icon">🎯</span><span>Recruitment</span><span class="badge">8</span></a>
+        <div class="nav-label">Stage 2</div>
+        <a href="../offer_letter/offer_letter_list.html"><span class="icon">📄</span><span>Offer Letter</span><span class="badge">3</span></a>
+        <div class="nav-label">Stage 3</div>
+        <a href="../joining/joining_list.html"><span class="icon">🚪</span><span>Joining</span><span class="badge">2</span></a>
+        <div class="nav-label">Stage 4</div>
+        <a href="../employee_master/employee_master_list.html"><span class="icon">👤</span><span>Employee Master</span></a>
+        <div class="nav-label">Stage 5</div>
+        <a href="probation_list.html"><span class="icon">📝</span><span>Probation Appraisal</span><span class="badge">12</span></a>
+        <a href="probation_form.html"><span class="icon">➕</span><span>New Appraisal</span></a>
+        <a href="probation_approve.html" class="active"><span class="icon">✅</span><span>Pending Approval</span><span class="badge">5</span></a>
+        <div class="nav-label">Stage 6</div>
+        <a href="../confirmation/confirmation_list.html"><span class="icon">🎉</span><span>Confirmation</span></a>
+        <a href="../confirmation/confirmation_generate.html"><span class="icon">📄</span><span>Generate Letter</span></a>
+        <div class="nav-label">Templates</div>
+        <a href="../templates/template_list.html"><span class="icon">📋</span><span>Letter Templates</span></a>
+        <div class="nav-label">Reports</div>
+        <a href="../reports/probation_summary.html"><span class="icon">📈</span><span>Reports</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="#"><span class="icon">⚙️</span><span>Settings</span></a>
+        <a href="#"><span class="icon">🚪</span><span>Logout</span></a>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="top-header">
+        <div class="page-title-area">
+            <h1>Pending Approvals</h1>
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Onboarding / Probation / Approvals</div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">HR</div>
+                <div>
+                    <div class="user-name">Admin User</div>
+                    <div class="user-role">HR Manager</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-content">
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">⏳</div>
+                <div class="stat-info"><h3>5</h3><p>Pending My Approval</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-info"><h3>12</h3><p>Approved This Month</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">✕</div>
+                <div class="stat-info"><h3>2</h3><p>Rejected</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Awaiting Your Approval</h2>
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <select class="form-control">
+                        <option>All Levels</option>
+                        <option>Supervisor</option>
+                        <option>Dept. Head</option>
+                        <option>HR</option>
+                        <option>GM</option>
+                        <option>MD</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body" style="padding:0">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Current Level</th>
+                                <th>Submitted</th>
+                                <th>Days Waiting</th>
+                                <th>Score</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Jane Smith</strong><br><span class="text-muted">EMP-002</span></td>
+                                <td>Marketing</td>
+                                <td><span class="badge badge-in-progress">Supervisor</span></td>
+                                <td>Jul 05, 2026</td>
+                                <td>2</td>
+                                <td>3.5</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="openModal('approveModal')">Review & Approve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tom Hardy</strong><br><span class="text-muted">EMP-007</span></td>
+                                <td>Design</td>
+                                <td><span class="badge badge-in-progress">Dept. Head</span></td>
+                                <td>Jul 04, 2026</td>
+                                <td>3</td>
+                                <td>3.8</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="openModal('approveModal')">Review & Approve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alice Green</strong><br><span class="text-muted">EMP-006</span></td>
+                                <td>Finance</td>
+                                <td><span class="badge badge-in-progress">HR</span></td>
+                                <td>Jul 03, 2026</td>
+                                <td>4</td>
+                                <td>4.0</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="openModal('approveModal')">Review & Approve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Robert Brown</strong><br><span class="text-muted">EMP-005</span></td>
+                                <td>HR</td>
+                                <td><span class="badge badge-in-progress">GM</span></td>
+                                <td>Jul 01, 2026</td>
+                                <td>6</td>
+                                <td>2.1</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="openModal('approveModal')">Review & Approve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sarah Wilson</strong><br><span class="text-muted">EMP-004</span></td>
+                                <td>Engineering</td>
+                                <td><span class="badge badge-in-progress">MD</span></td>
+                                <td>Jun 30, 2026</td>
+                                <td>7</td>
+                                <td>4.5</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="openModal('approveModal')">Review & Approve</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- APPROVAL MODAL -->
+<div class="modal-overlay" id="approveModal">
+    <div class="modal modal-lg">
+        <div class="modal-header">
+            <h3>Review & Approve Appraisal</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+                <div><label style="font-size:12px;color:var(--gray-500)">Employee</label><div style="font-weight:500">Jane Smith (EMP-002)</div></div>
+                <div><label style="font-size:12px;color:var(--gray-500)">Department</label><div>Marketing</div></div>
+                <div><label style="font-size:12px;color:var(--gray-500)">Current Stage</label><div><span class="badge badge-in-progress">Supervisor Review</span></div></div>
+                <div><label style="font-size:12px;color:var(--gray-500)">Overall Score</label><div style="font-weight:600;color:var(--primary)">3.5 / 5.0</div></div>
+            </div>
+
+            <div style="margin-bottom:20px">
+                <label style="font-size:12px;color:var(--gray-500);font-weight:600;display:block;margin-bottom:8px">SECTION SCORES</label>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+                    <div style="padding:12px;background:#e8f0fe;border-radius:6px;text-align:center">
+                        <div style="font-size:11px;color:var(--gray-500)">Attendance</div>
+                        <div style="font-size:18px;font-weight:700;color:var(--primary)">4.0</div>
+                    </div>
+                    <div style="padding:12px;background:#e6f4ea;border-radius:6px;text-align:center">
+                        <div style="font-size:11px;color:var(--gray-500)">Performance</div>
+                        <div style="font-size:18px;font-weight:700;color:var(--success)">3.2</div>
+                    </div>
+                    <div style="padding:12px;background:#fef7e0;border-radius:6px;text-align:center">
+                        <div style="font-size:11px;color:var(--gray-500)">Behavior</div>
+                        <div style="font-size:18px;font-weight:700;color:var(--warning)">3.5</div>
+                    </div>
+                    <div style="padding:12px;background:#f3e8fd;border-radius:6px;text-align:center">
+                        <div style="font-size:11px;color:var(--gray-500)">Learning</div>
+                        <div style="font-size:18px;font-weight:700;color:#7c3aed">3.3</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Recommendation</label>
+                <div><span class="badge badge-extend">Extend Probation</span></div>
+            </div>
+
+            <div class="form-group">
+                <label>Your Decision <span class="required">*</span></label>
+                <div style="display:flex;gap:12px">
+                    <label style="display:flex;align-items:center;gap:6px;padding:10px 16px;border:2px solid var(--success);border-radius:6px;cursor:pointer">
+                        <input type="radio" name="approveAction" value="Approve" checked>
+                        <span style="font-weight:600;color:var(--success)">✅ Approve</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:6px;padding:10px 16px;border:2px solid var(--danger);border-radius:6px;cursor:pointer">
+                        <input type="radio" name="approveAction" value="Reject">
+                        <span style="font-weight:600;color:var(--danger)">✕ Reject</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:6px;padding:10px 16px;border:2px solid var(--warning);border-radius:6px;cursor:pointer">
+                        <input type="radio" name="approveAction" value="Send Back">
+                        <span style="font-weight:600;color:var(--warning)">⏎ Send Back</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Comment <span class="required">*</span></label>
+                <textarea class="form-control" rows="3" placeholder="Enter your approval comment, feedback, or reason for rejection..."></textarea>
+            </div>
+
+            <div class="alert alert-info">
+                <div>
+                    <strong>Audit Trail</strong> — Your action will be recorded with timestamp, IP address, and comment.
+                    Current IP: 192.168.1.100
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal('approveModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="closeModal('approveModal');alert('Approval recorded.\n\nIn production, this will send the appraisal to the next workflow step.')">Submit Decision</button>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

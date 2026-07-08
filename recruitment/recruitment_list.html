@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Pipeline - ERP HRIS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo">ERP</div>
+        <div><span>HRIS</span><small>Employee Lifecycle</small></div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Lifecycle</div>
+        <a href="../index.html"><span class="icon">📊</span><span>Dashboard</span></a>
+        <div class="nav-label">Stage 1</div>
+        <a href="recruitment_list.html" class="active"><span class="icon">🎯</span><span>Recruitment</span><span class="badge">8</span></a>
+        <div class="nav-label">Stage 2</div>
+        <a href="../offer_letter/offer_letter_list.html"><span class="icon">📄</span><span>Offer Letter</span><span class="badge">3</span></a>
+        <div class="nav-label">Stage 3</div>
+        <a href="../joining/joining_list.html"><span class="icon">🚪</span><span>Joining</span><span class="badge">2</span></a>
+        <div class="nav-label">Stage 4</div>
+        <a href="../employee_master/employee_master_list.html"><span class="icon">👤</span><span>Employee Master</span></a>
+        <div class="nav-label">Stage 5</div>
+        <a href="../probation/probation_list.html"><span class="icon">📝</span><span>Probation Appraisal</span><span class="badge">12</span></a>
+        <a href="../probation/probation_approve.html"><span class="icon">✅</span><span>Pending Approval</span><span class="badge">5</span></a>
+        <div class="nav-label">Stage 6</div>
+        <a href="../confirmation/confirmation_list.html"><span class="icon">🎉</span><span>Confirmation</span></a>
+        <a href="../confirmation/confirmation_generate.html"><span class="icon">📄</span><span>Generate Letter</span></a>
+        <div class="nav-label">Templates</div>
+        <a href="../templates/template_list.html"><span class="icon">📋</span><span>Letter Templates</span></a>
+        <div class="nav-label">Reports</div>
+        <a href="../reports/probation_summary.html"><span class="icon">📈</span><span>Reports</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="#"><span class="icon">⚙️</span><span>Settings</span></a>
+        <a href="#"><span class="icon">🚪</span><span>Logout</span></a>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="top-header">
+        <div class="page-title-area">
+            <h1>Recruitment Pipeline</h1>
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Recruitment / Pipeline</div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">HR</div>
+                <div><div class="user-name">Admin User</div><div class="user-role">HR Manager</div></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-content">
+
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon blue">📋</div><div class="stat-info"><h3>8</h3><p>Open Positions</p></div></div>
+            <div class="stat-card"><div class="stat-icon green">📥</div><div class="stat-info"><h3>24</h3><p>Applications</p></div></div>
+            <div class="stat-card"><div class="stat-icon yellow">🤝</div><div class="stat-info"><h3>6</h3><p>Interviews Scheduled</p></div></div>
+            <div class="stat-card"><div class="stat-icon red">✅</div><div class="stat-info"><h3>3</h3><p>Offers Sent</p></div></div>
+        </div>
+
+        <!-- Kanban-style pipeline -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#e8f0fe;font-weight:600;font-size:13px">📥 New Applications (8)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Sarah Chen</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Sr. Developer | Applied Jul 06</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Mark Taylor</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Data Analyst | Applied Jul 05</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Lisa Wang</div>
+                        <div style="font-size:11px;color:var(--gray-500)">UX Designer | Applied Jul 04</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#fef7e0;font-weight:600;font-size:13px">🤝 Interview (6)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">David Kim</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Developer | Jul 08 10:00 AM</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Rachel Green</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Marketing | Jul 08 2:00 PM</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Tom Nguyen</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Analyst | Jul 09 11:00 AM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#e6f4ea;font-weight:600;font-size:13px">✅ Selected (4)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Emily Park</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Designer | Ready for Offer</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">James Lee</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Developer | Ready for Offer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow);overflow:hidden">
+                <div style="padding:12px 16px;background:#fce8e6;font-weight:600;font-size:13px">❌ Rejected (6)</div>
+                <div style="padding:12px">
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;margin-bottom:8px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Alex Brown</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Skills mismatch</div>
+                    </div>
+                    <div style="padding:10px 12px;background:var(--gray-50);border-radius:6px;cursor:pointer">
+                        <div style="font-weight:500;font-size:13px">Nina Patel</div>
+                        <div style="font-size:11px;color:var(--gray-500)">Withdrew application</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Positions Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Open Positions</h2>
+                <a href="#" class="btn btn-primary btn-sm" onclick="openModal('createRequisitionModal')">+ New Requisition</a>
+            </div>
+            <div class="card-body" style="padding:0">
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Position</th><th>Department</th><th>Headcount</th><th>Filled</th><th>Status</th><th>Priority</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Senior Developer</strong></td><td>Engineering</td><td>3</td><td>1</td><td><span class="badge badge-in-progress">Active</span></td><td><span class="badge badge-terminate">High</span></td><td><button class="btn btn-sm btn-primary" onclick="openPositionDetail('Senior Developer','Engineering',3,1,'Active','High')">View</button></td></tr>
+                            <tr><td><strong>Data Analyst</strong></td><td>Finance</td><td>2</td><td>0</td><td><span class="badge badge-in-progress">Active</span></td><td><span class="badge badge-extend">Medium</span></td><td><button class="btn btn-sm btn-primary" onclick="openPositionDetail('Data Analyst','Finance',2,0,'Active','Medium')">View</button></td></tr>
+                            <tr><td><strong>UX Designer</strong></td><td>Design</td><td>1</td><td>0</td><td><span class="badge badge-pending">Draft</span></td><td><span class="badge badge-extend">Low</span></td><td><button class="btn btn-sm btn-primary" onclick="openPositionDetail('UX Designer','Design',1,0,'Draft','Low')">View</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- CREATE NEW JOB REQUISITION MODAL -->
+<div class="modal-overlay" id="createRequisitionModal" onclick="if(event.target===this)closeModal('createRequisitionModal')">
+    <div class="modal modal-requisition">
+        <div class="modal-header">
+            <h3>Create New Job Requisition</h3>
+            <button class="modal-close" onclick="closeModal('createRequisitionModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+
+            <form id="requisitionForm">
+
+                <!-- SECTION 1: Job Details -->
+                <div class="requisition-section">
+                    <div class="section-title">
+                        <span class="section-step">1</span>
+                        Job Details
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Job Title <span class="required">*</span></label>
+                            <input type="text" class="form-control" placeholder="Enter job title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Department <span class="required">*</span></label>
+                            <div class="searchable-select" data-name="department">
+                                <div class="ss-control" tabindex="0">
+                                    <span class="ss-placeholder">Select department</span>
+                                    <span class="ss-arrow">&#9660;</span>
+                                </div>
+                                <div class="ss-dropdown">
+                                    <div class="ss-search">
+                                        <input type="text" placeholder="Search departments...">
+                                    </div>
+                                    <div class="ss-options">
+                                        <div class="ss-option" data-value="engineering">Engineering</div>
+                                        <div class="ss-option" data-value="marketing">Marketing</div>
+                                        <div class="ss-option" data-value="finance">Finance</div>
+                                        <div class="ss-option" data-value="hr">Human Resources</div>
+                                        <div class="ss-option" data-value="design">Design</div>
+                                        <div class="ss-option" data-value="operations">Operations</div>
+                                        <div class="ss-option" data-value="sales">Sales</div>
+                                        <div class="ss-option" data-value="it">IT</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Location <span class="required">*</span></label>
+                            <input type="text" class="form-control" placeholder="Enter location" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Employment Type <span class="required">*</span></label>
+                            <select class="form-control" required>
+                                <option value="">Select type</option>
+                                <option value="full-time">Full Time</option>
+                                <option value="part-time">Part Time</option>
+                                <option value="contract">Contract</option>
+                                <option value="internship">Internship</option>
+                                <option value="temporary">Temporary</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Minimum Education <span class="required">*</span></label>
+                            <select class="form-control" required>
+                                <option value="">Select education</option>
+                                <option value="ssc">SSC</option>
+                                <option value="hsc">HSC</option>
+                                <option value="diploma">Diploma</option>
+                                <option value="bachelor">Bachelor</option>
+                                <option value="master">Master</option>
+                                <option value="phd">PhD</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Vacancies <span class="required">*</span></label>
+                            <input type="number" class="form-control" placeholder="Enter count" min="1" value="1" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: Qualifications -->
+                <div class="requisition-section">
+                    <div class="section-title">
+                        <span class="section-step">2</span>
+                        Qualifications
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Years of Experience <span class="required">*</span></label>
+                            <input type="number" class="form-control" placeholder="Enter years of experience" min="0" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Application Deadline <span class="required">*</span></label>
+                            <div class="date-input-wrapper">
+                                <input type="date" class="form-control" required>
+                                <span class="date-icon">&#128197;</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Required Skills <span class="required">*</span></label>
+                        <div class="tag-input-wrapper" id="skillsTagInput">
+                            <div class="tags-container" style="display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center"></div>
+                            <input type="text" class="tag-input" placeholder="Type a skill and press Enter or comma">
+                        </div>
+                        <div style="font-size:11px;color:var(--gray-500);margin-top:4px">e.g., PHP, Laravel, MySQL, JavaScript, Vue.js</div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: Additional Information -->
+                <div class="requisition-section">
+                    <div class="section-title">
+                        <span class="section-step">3</span>
+                        Additional Information
+                    </div>
+                    <div class="form-group">
+                        <label>Job Description <span class="required">*</span></label>
+                        <textarea class="form-control textarea-full-lg" placeholder="Provide a detailed description of the role" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Responsibilities <span class="required">*</span></label>
+                        <textarea class="form-control textarea-full" placeholder="List the key responsibilities for this role" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Benefits</label>
+                        <textarea class="form-control textarea-full" placeholder="Describe the benefits offered with this position"></textarea>
+                    </div>
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label>Salary Range (Min)</label>
+                            <input type="number" class="form-control" placeholder="Min" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Salary Range (Max)</label>
+                            <input type="number" class="form-control" placeholder="Max" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Currency</label>
+                            <select class="form-control">
+                                <option value="usd">USD ($)</option>
+                                <option value="eur">EUR (&euro;)</option>
+                                <option value="gbp">GBP (&pound;)</option>
+                                <option value="inr">INR (&#8377;)</option>
+                                <option value="aed">AED (&#1583;.&#1573;)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('createRequisitionModal')">Cancel</button>
+            <button type="button" class="btn btn-primary btn-lg" onclick="submitRequisition()">&#10003; Create Requisition</button>
+        </div>
+    </div>
+</div>
+
+<!-- POSITION DETAIL MODAL -->
+<div class="modal-overlay" id="positionDetailModal" onclick="if(event.target===this)closeModal('positionDetailModal')">
+    <div class="modal modal-lg">
+        <div class="modal-header">
+            <h3>Position Details</h3>
+            <button class="modal-close" onclick="closeModal('positionDetailModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="profile-card" style="margin-bottom:20px">
+                <div class="profile-avatar" id="posAvatar" style="font-size:28px">SD</div>
+                <div class="profile-details">
+                    <div class="detail-item"><label>Position</label><span id="posTitle">-</span></div>
+                    <div class="detail-item"><label>Department</label><span id="posDept">-</span></div>
+                    <div class="detail-item"><label>Headcount</label><span id="posHeadcount">-</span></div>
+                    <div class="detail-item"><label>Filled</label><span id="posFilled">-</span></div>
+                    <div class="detail-item"><label>Vacancies</label><span id="posVacancies">-</span></div>
+                    <div class="detail-item"><label>Status</label><span id="posStatus">-</span></div>
+                    <div class="detail-item"><label>Priority</label><span id="posPriority">-</span></div>
+                    <div class="detail-item"><label>Created</label><span>Jul 01, 2026</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h2>Requisition Timeline</h2></div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="tl-time">Jul 01, 2026</div>
+                            <div class="tl-title">Requisition Created</div>
+                            <div class="tl-desc">Position approved by department head</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="tl-time">Jul 03, 2026</div>
+                            <div class="tl-title">Posted on Portals</div>
+                            <div class="tl-desc">LinkedIn, Indeed, Company Career Page</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="tl-time">Jul 05, 2026</div>
+                            <div class="tl-title">Applications Received</div>
+                            <div class="tl-desc">8 candidates applied so far</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal('positionDetailModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
