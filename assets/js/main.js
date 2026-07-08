@@ -339,67 +339,83 @@
         updateScoreSummary();
     });
 
-    // ===== DYNAMIC CATEGORY LOADING (mock) =====
-    window.loadCategories = function() {
+    // ===== DYNAMIC CATEGORY LOADING (AJAX) =====
+    window.loadCategories = function(callback) {
         const container = document.getElementById('categoryContainer');
-        if (!container) return;
+        if (!container) { if (callback) callback(); return; }
 
-        const categories = [
-            { name: 'Attendance', weight: 15, icon: '📋',
-              questions: ['Punctuality & Attendance', 'Leave Management', 'Discipline'] },
-            { name: 'Performance', weight: 25, icon: '⚡',
-              questions: ['Quality of Work', 'Accuracy', 'Speed', 'Problem Solving'] },
-            { name: 'Behavior', weight: 20, icon: '🤝',
-              questions: ['Communication', 'Leadership', 'Ethics', 'Teamwork'] },
-            { name: 'Learning', weight: 15, icon: '📚',
-              questions: ['Learning Speed', 'Adaptability', 'Training Completion'] }
-        ];
+        const bgColors = ['#e8f0fe', '#e6f4ea', '#fef7e0', '#f3e8fd', '#fce8e6', '#fff3e0', '#e0f7fa', '#f1f8e9', '#fbe9e7', '#e8eaf6'];
 
-        container.innerHTML = '';
-        categories.forEach((cat, ci) => {
-            const section = document.createElement('div');
-            section.className = 'appraisal-section';
-            let questionsHTML = cat.questions.map((q, qi) => {
-                const qId = 'cat_' + ci + '_q_' + qi;
-                return '<tr>' +
-                    '<td>' + q + '</td>' +
-                    '<td>' +
-                        '<div class="rating-group rating-sm">' +
-                            [5,4,3,2,1].map(r =>
-                                '<input type="radio" name="' + qId + '" id="' + qId + '_' + r + '" value="' + r + '">' +
-                                '<label for="' + qId + '_' + r + '">' + r + '</label>'
-                            ).join('') +
-                        '</div>' +
-                    '</td>' +
-                    '<td><input type="text" class="form-control" placeholder="Optional comments..." style="min-width:120px"></td>' +
-                '</tr>';
-            }).join('');
+        loadCategoriesAndQuestions(function(data) {
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">No appraisal categories configured. Please add categories in the database.</div>';
+                if (callback) callback();
+                return;
+            }
 
-            section.innerHTML =
-                '<div class="section-header" style="background:' + ['#e8f0fe','#e6f4ea','#fef7e0','#f3e8fd'][ci] + '">' +
-                    '<span>' + cat.icon + ' ' + cat.name + '</span>' +
-                    '<span class="weight-badge">Weight: ' + cat.weight + '% | Avg: <span class="section-avg">-</span></span>' +
-                '</div>' +
-                '<div class="section-body">' +
-                    '<table class="appraisal-table">' +
-                        '<thead><tr><th style="width:40%">Question</th><th style="width:35%">Rating (1-5)</th><th>Comments</th></tr></thead>' +
-                        '<tbody>' + questionsHTML + '</tbody>' +
-                    '</table>' +
-                '</div>';
-            container.appendChild(section);
-        });
-
-        // Re-bind rating events
-        document.querySelectorAll('.rating-group input').forEach(input => {
-            input.addEventListener('change', function() {
-                const row = this.closest('tr');
-                if (row) {
-                    const qId = this.name;
-                    const score = this.value;
+            container.innerHTML = '';
+            data.forEach(function(cat, ci) {
+                const section = document.createElement('div');
+                section.className = 'appraisal-section';
+                let questionsHTML = '';
+                if (cat.questions && cat.questions.length > 0) {
+                    questionsHTML = cat.questions.map(function(q) {
+                        const qId = 'rating_' + q.id;
+                        return '<tr>' +
+                            '<td>' + q.question + '</td>' +
+                            '<td>' +
+                                '<div class="rating-group rating-sm">' +
+                                    [5,4,3,2,1].map(function(r) {
+                                        return '<input type="radio" name="' + qId + '" id="' + qId + '_' + r + '" value="' + r + '">' +
+                                            '<label for="' + qId + '_' + r + '">' + r + '</label>';
+                                    }).join('') +
+                                '</div>' +
+                            '</td>' +
+                            '<td><input type="text" name="comment_' + q.id + '" class="form-control" placeholder="Optional comments..." style="min-width:120px"></td>' +
+                        '</tr>';
+                    }).join('');
                 }
-                updateScoreSummary();
+
+                section.innerHTML =
+                    '<div class="section-header" style="background:' + bgColors[ci % bgColors.length] + '">' +
+                        '<span>' + cat.category_name + '</span>' +
+                        '<span class="weight-badge">Weight: ' + cat.weight + '% | Avg: <span class="section-avg">-</span></span>' +
+                    '</div>' +
+                    '<div class="section-body">' +
+                        '<table class="appraisal-table">' +
+                            '<thead><tr><th style="width:40%">Question</th><th style="width:35%">Rating (1-5)</th><th>Comments</th></tr></thead>' +
+                            '<tbody>' + (questionsHTML || '<tr><td colspan="3" class="text-muted">No questions configured for this category.</td></tr>') + '</tbody>' +
+                        '</table>' +
+                    '</div>';
+                container.appendChild(section);
             });
+
+            document.querySelectorAll('.rating-group input').forEach(function(input) {
+                input.addEventListener('change', function() {
+                    updateScoreSummary();
+                });
+            });
+
+            updateScoreSummary();
+            if (callback) callback();
         });
+    };
+
+    window.loadCategoriesAndQuestions = function(callback) {
+        if (typeof ajaxRequest !== 'undefined') {
+            ajaxRequest(BASE_URL + '/actions/ajax_handler.php', 'POST',
+                { action: 'load_categories' },
+                function(response) {
+                    if (response.success && typeof callback === 'function') {
+                        callback(response.data);
+                    } else if (typeof callback === 'function') {
+                        callback(null);
+                    }
+                }
+            );
+        } else {
+            if (typeof callback === 'function') callback(null);
+        }
     };
 
     // ===== SEARCHABLE SELECT =====
